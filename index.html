@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumindo（ルミンド）｜孤独・孤立への取り組みの価値を見える化</title>
+<meta name="description" content="Lumindoは、自治体・社会福祉協議会・NPO・企業の担当者と共に、孤独・孤立への取り組みの効果を調べ、報告書にまとめます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Shippori+Mincho+B1:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F6F7F9;
+    --ink: #1C2340;
+    --ink-soft: #4A5170;
+    --gentian: #3F4BA0;
+    --mist: #DDE1EE;
+    --dot: #BCC1CF;
+    --lumen: #F2C94C;
+
+    --serif: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --sans: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic", sans-serif;
+
+    --measure: 36em;
+    --gutter: clamp(20px, 5vw, 64px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.9;
+    letter-spacing: 0.02em;
+    font-feature-settings: "palt" 0;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--gentian); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter); }
+
+  /* ---------- header ---------- */
+  .site-header { padding: 28px 0; }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { text-decoration: none; display: flex; align-items: baseline; gap: 10px; }
+  .brand-en { font-family: var(--serif); font-weight: 700; font-size: 26px; letter-spacing: 0.04em; }
+  .brand-ja { font-size: 13px; color: var(--ink-soft); }
+  .header-link {
+    font-size: 14px; font-weight: 700; text-decoration: none;
+    padding: 8px 18px; border: 1.5px solid var(--ink); border-radius: 999px;
+  }
+  .header-link:hover { background: var(--ink); color: var(--paper); }
+
+  /* ---------- hero ---------- */
+  .hero { padding: clamp(24px, 6vw, 72px) 0 clamp(56px, 9vw, 112px); }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 700;
+    font-size: clamp(32px, 4.6vw, 54px);
+    line-height: 1.45; letter-spacing: 0.04em;
+    margin: 0 0 28px;
+    font-feature-settings: "palt" 1;
+  }
+  .hero h1 span { display: inline-block; }
+  .motto {
+    font-family: var(--serif); font-weight: 500;
+    font-size: clamp(17px, 1.7vw, 20px);
+    color: var(--gentian); margin: 0 0 16px;
+  }
+  .hero-lead { color: var(--ink-soft); max-width: 30em; margin: 0; }
+
+  .field { width: 100%; height: auto; display: block; }
+  .field-caption { font-size: 12.5px; color: var(--ink-soft); margin-top: 10px; line-height: 1.7; }
+
+  /* ---------- sections ---------- */
+  section.block { padding: clamp(56px, 8vw, 104px) 0; border-top: 1px solid var(--mist); }
+  .block .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: clamp(24px, 5vw, 72px); }
+  .block h2 {
+    font-family: var(--serif); font-weight: 700;
+    font-size: clamp(24px, 2.6vw, 30px);
+    line-height: 1.5; letter-spacing: 0.06em; margin: 0;
+  }
+  .body { max-width: var(--measure); }
+  .body p { margin: 0 0 1.2em; }
+  .body p:last-child { margin-bottom: 0; }
+
+  /* 課題 */
+  .issues { list-style: none; margin: 28px 0 0; padding: 0; }
+  .issues li {
+    padding: 18px 0 18px 22px;
+    border-top: 1px solid var(--mist);
+    position: relative;
+  }
+  .issues li:last-child { border-bottom: 1px solid var(--mist); }
+  .issues li::before {
+    content: ""; position: absolute; left: 0; top: 1.62em;
+    width: 8px; height: 8px; border-radius: 50%; background: var(--dot);
+  }
+
+  /* 事業 */
+  .steps { list-style: none; margin: 32px 0 0; padding: 0; counter-reset: step; }
+  .steps > li {
+    counter-increment: step;
+    display: grid; grid-template-columns: 3.2em 1fr; gap: 0 12px;
+    padding-bottom: 28px; position: relative;
+  }
+  .steps > li::before {
+    content: counter(step);
+    font-family: var(--serif); font-weight: 700; font-size: 18px;
+    width: 2.2em; height: 2.2em; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--paper); border: 1.5px solid var(--gentian); color: var(--gentian);
+    position: relative; z-index: 1;
+  }
+  .steps > li:not(:last-child)::after {
+    content: ""; position: absolute; left: 19px; top: 40px; bottom: 0;
+    width: 1.5px; background: var(--mist);
+  }
+  .steps h3 { font-size: 17px; font-weight: 700; margin: 4px 0 4px; line-height: 1.6; }
+  .steps p { margin: 0; color: var(--ink-soft); }
+  .sources { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .sources li { font-size: 14px; padding: 4px 14px; background: var(--mist); border-radius: 999px; color: var(--ink); }
+  .steps > li.last::before { background: var(--gentian); color: var(--paper); }
+  .term { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
+
+  /* メンバー */
+  .members { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9em, 1fr)); gap: 16px 24px; }
+  .members li { font-family: var(--serif); font-weight: 500; font-size: 20px; letter-spacing: 0.12em; }
+
+  /* 連絡先 */
+  .contact { background: var(--ink); color: var(--paper); border-top: 0; }
+  .contact h2 { color: var(--paper); }
+  .contact .body p { color: #CDD2E4; }
+  .mail-button {
+    display: inline-block; margin-top: 12px;
+    font-weight: 700; font-size: 16px; text-decoration: none;
+    padding: 14px 28px; border-radius: 999px;
+    background: var(--lumen); color: var(--ink);
+  }
+  .mail-button:hover { background: #F7D872; }
+  .contact :focus-visible { outline-color: var(--lumen); }
+  .mail-address { display: block; margin-top: 14px; font-size: 14px; color: #CDD2E4; word-break: break-all; }
+
+  footer { background: var(--ink); color: #8F96B3; font-size: 12.5px; padding: 0 0 32px; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 820px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .hero-visual { max-width: 520px; }
+    .block .wrap { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .brand-ja { display: none; }
+    body { font-size: 15.5px; }
+  }
+
+  /* ---------- the one motion moment ---------- */
+  .field .d { fill: var(--dot); transition: fill .9s ease, r .9s ease; }
+  .field .d.lit { fill: var(--gentian); }
+  .field .ripple { fill: none; stroke: var(--gentian); stroke-opacity: .35; stroke-width: 1; }
+  .field .glow { fill: var(--lumen); }
+  @media (prefers-reduced-motion: reduce) {
+    .field .d { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Lumindo ルミンド トップへ">
+      <span class="brand-en">Lumindo</span><span class="brand-ja">ルミンド</span>
+    </a>
+    <a class="header-link" href="#contact">お問い合わせ</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="motto">「好き」を通じた参画を</p>
+        <h1><span>孤独・孤立問題に</span><span>対する取り組みの</span><span>価値を見える化</span><span>します。</span></h1>
+        <p class="hero-lead">自治体、社会福祉協議会、NPO・企業の担当者の方と共に、居場所づくりや見守りなどの取り組みの効果を調べます。</p>
+      </div>
+      <figure class="hero-visual" style="margin:0">
+        <svg class="field" id="field" viewBox="0 0 480 400" role="img" aria-labelledby="field-title">
+          <title id="field-title">地域に点在する人々を表す点のうち、取り組みの周りの点が色づいていく図</title>
+        </svg>
+        <figcaption class="field-caption">取り組みの周りで起きている変化を、調べて見えるかたちにします。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-issue">
+    <div class="wrap">
+      <h2 id="h-issue">課題</h2>
+      <div class="body">
+        <p>居場所づくり・見守り事業をはじめとした孤独・孤立への取り組みの効果を客観的に測るのは難易度が高く、次のような具体的課題に繋がります。</p>
+        <ul class="issues">
+          <li>事業を続ける理由や、適切な規模の裏付けが取りにくい</li>
+          <li>具体的な改善の方法や根拠が明らかになりにくい</li>
+          <li>事業の成功理由・失敗事例などを他地域や他主体に共有しにくい</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-service">
+    <div class="wrap">
+      <h2 id="h-service">事業</h2>
+      <div class="body">
+        <p>自治体、社会福祉協議会、NPO・企業の担当者の方と共に、取り組みの効果を調べます。</p>
+        <ol class="steps">
+          <li>
+            <div>
+              <h3>目的を明らかにする</h3>
+              <p>まず、目的や判断したいことを一緒に整理します。</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>組み合わせて調べる</h3>
+              <p>目的に合わせ、次の方法を組み合わせます。</p>
+              <ul class="sources">
+                <li>孤独感のアンケート</li>
+                <li>参加の記録</li>
+                <li>スタッフへの聞き取り</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>報告書にまとめる</h3>
+              <p>調べた結果を報告書にまとめます。</p>
+              <p class="term">期間は約半年を想定しています。</p>
+            </div>
+          </li>
+          <li class="last">
+            <div>
+              <h3>改善につなげる</h3>
+              <p>報告書を参考にし、事業の改善などに繋げることができます。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-members">
+    <div class="wrap">
+      <h2 id="h-members">メンバー</h2>
+      <ul class="members">
+        <li>森本 真悠子</li>
+        <li>東 秀一</li>
+        <li>湯浅 遼</li>
+        <li>脇田 英世</li>
+        <li>伊澤 慶太</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block contact" id="contact" aria-labelledby="h-contact">
+    <div class="wrap">
+      <h2 id="h-contact">連絡先</h2>
+      <div class="body">
+        <p>お話を聞かせていただける場合・事業の改善や評価を共に行なってくださる場合は、お気軽にご連絡ください。</p>
+        <a class="mail-button" href="mailto:kodokukoritutaisaku@gmail.com">メールで連絡する</a>
+        <span class="mail-address">kodokukoritutaisaku@gmail.com</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 Lumindo</div>
+</footer>
+
+<script>
+(function () {
+  var svg = document.getElementById('field');
+  if (!svg) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  var W = 480, H = 400;
+
+  // 決まった乱数（毎回同じ配置になるように）
+  var seed = 7;
+  function rand() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+
+  // 取り組み（居場所）の位置
+  var hubs = [
+    { x: 150, y: 150, r: 110 },
+    { x: 330, y: 250, r: 95 },
+    { x: 360, y: 95,  r: 70 }
+  ];
+
+  // 地域に点在する人々
+  var dots = [];
+  var cols = 18, rows = 15;
+  for (var i = 0; i < cols; i++) {
+    for (var j = 0; j < rows; j++) {
+      if (rand() < 0.28) continue;
+      var x = 16 + i * (W - 32) / (cols - 1) + (rand() - 0.5) * 14;
+      var y = 16 + j * (H - 32) / (rows - 1) + (rand() - 0.5) * 14;
+      var c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', x.toFixed(1));
+      c.setAttribute('cy', y.toFixed(1));
+      c.setAttribute('r', '3');
+      c.setAttribute('class', 'd');
+      svg.appendChild(c);
+      dots.push({ el: c, x: x, y: y });
+    }
+  }
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  hubs.forEach(function (h, k) {
+    var ripple = document.createElementNS(NS, 'circle');
+    ripple.setAttribute('cx', h.x); ripple.setAttribute('cy', h.y);
+    ripple.setAttribute('r', reduce ? h.r : 0);
+    ripple.setAttribute('class', 'ripple');
+    svg.insertBefore(ripple, svg.firstChild.nextSibling);
+
+    var glow = document.createElementNS(NS, 'circle');
+    glow.setAttribute('cx', h.x); glow.setAttribute('cy', h.y);
+    glow.setAttribute('r', '7');
+    glow.setAttribute('class', 'glow');
+    svg.appendChild(glow);
+
+    var near = dots.filter(function (d) {
+      var dx = d.x - h.x, dy = d.y - h.y;
+      return Math.sqrt(dx * dx + dy * dy) < h.r;
+    });
+
+    function light(d) { d.el.classList.add('lit'); d.el.setAttribute('r', '3.6'); }
+
+    if (reduce) { near.forEach(light); return; }
+
+    var start = null, delay = 500 + k * 650, dur = 1800;
+    function frame(t) {
+      if (start === null) start = t;
+      var p = Math.min(1, Math.max(0, (t - start - delay) / dur));
+      var e = 1 - Math.pow(1 - p, 3);
+      var r = h.r * e;
+      ripple.setAttribute('r', r.toFixed(1));
+      near.forEach(function (d) {
+        if (d.done) return;
+        var dx = d.x - h.x, dy = d.y - h.y;
+        if (Math.sqrt(dx * dx + dy * dy) <= r) { light(d); d.done = true; }
+      });
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  });
+})();
+</script>
+</body>
+</html>
