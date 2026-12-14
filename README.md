@@ -10,7 +10,7 @@
 
 1. `index.html` を編集する
 2. `main` ブランチにコミットして push する
-3. GitHub Pages が自動で公開し直し、1〜2分ほどで https://ponjuice1026.github.io/lumindo/ に反映される
+3. GitHub Pages が自動で公開し直し、1〜2分ほどで https://lumindo-jp.github.io/ に反映される
 
 ## よく変える箇所
 
