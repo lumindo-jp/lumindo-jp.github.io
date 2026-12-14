@@ -10,7 +10,7 @@
 
 1. `index.html` を編集する
 2. `main` ブランチにコミットして push する
-3. Vercel が自動で再デプロイし、数十秒〜1分ほどで公開中のサイトに反映される
+3. GitHub Pages が自動で公開し直し、1〜2分ほどで https://ponjuice1026.github.io/lumindo/ に反映される
 
 ## よく変える箇所
 
