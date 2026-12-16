@@ -3,8 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lumindo（ルミンド）｜孤独・孤立への取り組みの価値を見える化</title>
-<meta name="description" content="Lumindoは、自治体・社会福祉協議会・NPO・企業の担当者と共に、孤独・孤立への取り組みの効果を調べ、報告書にまとめます。">
+<title>Lumindo（ルミンド）｜孤独・孤立対策の効果検証を支援</title>
+<meta name="description" content="Lumindo（ルミンド）は、居場所づくり・見守り事業など孤独・孤立対策の効果検証を、自治体・社会福祉協議会・NPO・企業の担当者と共に行います。孤独感のアンケート、参加の記録、スタッフへの聞き取りを組み合わせ、約半年で報告書にまとめます。">
+<link rel="canonical" href="https://lumindo-jp.github.io/">
+<meta name="theme-color" content="#1F1D3D">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- SNSで共有されたときの表示 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lumindo（ルミンド）">
+<meta property="og:title" content="Lumindo（ルミンド）｜孤独・孤立対策の効果検証を支援">
+<meta property="og:description" content="孤独・孤立問題に対する取り組みの価値を見える化します。自治体・社会福祉協議会・NPO・企業の担当者と共に、取り組みの効果を調べます。">
+<meta property="og:url" content="https://lumindo-jp.github.io/">
+<meta property="og:image" content="https://lumindo-jp.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- 検索エンジン向けの組織情報 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Lumindo",
+  "alternateName": ["ルミンド", "Lumindo（ルミンド）"],
+  "url": "https://lumindo-jp.github.io/",
+  "logo": "https://lumindo-jp.github.io/apple-touch-icon.png",
+  "email": "kodokukoritutaisaku@gmail.com",
+  "slogan": "「好き」を通じた参画を",
+  "description": "孤独・孤立問題に対する取り組みの価値を見える化します。自治体・社会福祉協議会・NPO・企業の担当者と共に、居場所づくり・見守り事業などの効果を調べ、報告書にまとめます。",
+  "knowsAbout": ["孤独・孤立対策", "効果検証", "居場所づくり", "見守り事業", "社会福祉協議会"],
+  "member": [
+    {"@type": "Person", "name": "森本 真悠子"},
+    {"@type": "Person", "name": "東 秀一"},
+    {"@type": "Person", "name": "湯浅 遼"},
+    {"@type": "Person", "name": "脇田 英世"},
+    {"@type": "Person", "name": "伊澤 慶太"}
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Shippori+Mincho+B1:wght@500;700&display=swap" rel="stylesheet">
@@ -58,16 +97,18 @@
 
   .hero { padding: clamp(48px, 9vh, 120px) 0 clamp(72px, 14vh, 168px); }
   
-  .hero h1 {
+  .hero h1 { margin: 0; font-weight: 400; }
+  .hero .motto {
+    display: block;
     font-family: var(--serif); font-weight: 500;
     font-size: clamp(46px, 7.4vw, 104px);
     line-height: 1.32; letter-spacing: 0.08em;
     margin: 0 0 clamp(32px, 5vw, 64px);
     font-feature-settings: "palt" 1;
   }
-  .hero h1 span { display: inline-block; }
+  .hero .motto > span { display: inline-block; }
   .hero h1 .open { margin-left: -0.5em; }
-  .hero-sub { font-size: clamp(16px, 1.7vw, 22px); letter-spacing: 0.08em; margin: 0; }
+  .hero-sub { display: block; font-family: var(--sans); font-size: clamp(16px, 1.7vw, 22px); line-height: 1.9; letter-spacing: 0.08em; }
 
 
   /* ---------- sections ---------- */
@@ -185,8 +226,10 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <h1><span class="open">「好き」を</span><br><span>通じた参画を</span></h1>
-      <p class="hero-sub">孤独・孤立問題に対する取り組みの価値を見える化します。</p>
+      <h1>
+        <span class="motto"><span class="open">「好き」を</span><br><span>通じた参画を</span></span>
+        <span class="hero-sub">孤独・孤立問題に対する取り組みの価値を見える化します。</span>
+      </h1>
     </div>
   </div>
 </section>
